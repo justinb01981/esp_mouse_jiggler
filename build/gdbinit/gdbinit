@@ -1,0 +1,2 @@
+source /Users/justin/workspace/esp_mouse_jiggler/build/gdbinit/symbols
+source /Users/justin/workspace/esp_mouse_jiggler/build/gdbinit/connect

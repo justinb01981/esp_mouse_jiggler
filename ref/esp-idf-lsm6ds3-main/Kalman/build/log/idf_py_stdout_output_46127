@@ -1,0 +1,75 @@
+[1/5] cd /Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build/esp-idf/esptool_py && /Users/justin/.espressif/python_env/idf5.4_py3.13_env/bin/python /Users/justin/workspace/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build/partition_table/partition-table.bin /Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build/LSM6DS3.bin
+LSM6DS3.bin binary size 0xd8030 bytes. Smallest app partition is 0x100000 bytes. 0x27fd0 bytes (16%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build/bootloader/esp-idf/esptool_py && /Users/justin/.espressif/python_env/idf5.4_py3.13_env/bin/python /Users/justin/workspace/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build/bootloader/bootloader.bin
+Bootloader binary size 0x52f0 bytes. 0x2d10 bytes (35%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] cd /Users/justin/workspace/esp-idf/components/esptool_py && /usr/local/bin/cmake -D IDF_PATH=/Users/justin/workspace/esp-idf -D "SERIAL_TOOL=/Users/justin/.espressif/python_env/idf5.4_py3.13_env/bin/python;;/Users/justin/workspace/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/Users/justin/workspace/esp-idf/examples/bluetooth/esp_hid_device/ref/esp-idf-lsm6ds3-main/Kalman/build -P /Users/justin/workspace/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/cu.usbmodem101 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 2MB 0x0 bootloader/bootloader.bin 0x10000 LSM6DS3.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.9.0
+Serial port /dev/cu.usbmodem101
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: dc:da:0c:21:82:54
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x000e8fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 21232 bytes to 13143...
+Writing at 0x00000000... (100 %)
+Wrote 21232 bytes (13143 compressed) at 0x00000000 in 0.3 seconds (effective 511.4 kbit/s)...
+Hash of data verified.
+Compressed 884784 bytes to 550450...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001d59f... (5 %)
+Writing at 0x000280f5... (8 %)
+Writing at 0x0002cc80... (11 %)
+Writing at 0x00034b33... (14 %)
+Writing at 0x0003dde2... (17 %)
+Writing at 0x00043dae... (20 %)
+Writing at 0x0004a1d4... (23 %)
+Writing at 0x00050076... (26 %)
+Writing at 0x00055ced... (29 %)
+Writing at 0x0005c1fa... (32 %)
+Writing at 0x00061d09... (35 %)
+Writing at 0x0006775e... (38 %)
+Writing at 0x0006d36f... (41 %)
+Writing at 0x0007324d... (44 %)
+Writing at 0x000790d2... (47 %)
+Writing at 0x0007ecec... (50 %)
+Writing at 0x00084b67... (52 %)
+Writing at 0x00089a4a... (55 %)
+Writing at 0x0008eb4b... (58 %)
+Writing at 0x00093c19... (61 %)
+Writing at 0x00098f0e... (64 %)
+Writing at 0x0009e31d... (67 %)
+Writing at 0x000a3f7c... (70 %)
+Writing at 0x000a9896... (73 %)
+Writing at 0x000af503... (76 %)
+Writing at 0x000b51c3... (79 %)
+Writing at 0x000ba5b7... (82 %)
+Writing at 0x000c0219... (85 %)
+Writing at 0x000cacd1... (88 %)
+Writing at 0x000d2494... (91 %)
+Writing at 0x000d86de... (94 %)
+Writing at 0x000deb5e... (97 %)
+Writing at 0x000e4762... (100 %)
+Wrote 884784 bytes (550450 compressed) at 0x00010000 in 6.2 seconds (effective 1141.1 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 587.5 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
