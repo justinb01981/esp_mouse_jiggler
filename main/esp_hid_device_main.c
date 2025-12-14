@@ -14,6 +14,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/event_groups.h"
+#include "driver/gpio.h"
+#include "sdkconfig.h"
 #include "esp_system.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
@@ -39,6 +41,9 @@
 #endif /* CONFIG_BT_SDP_COMMON_ENABLED */
 #endif
 
+// Define the GPIO pin for the LED (GPIO 2 is common for onboard LEDs)
+#define BLINK_GPIO 2
+
 #include "esp_hidd.h"
 #include "esp_hid_gap.h"
 
@@ -63,7 +68,30 @@ static char mouse_ldown = 0, mouse_rdown = 0;
 #if CONFIG_BT_BLE_ENABLED || CONFIG_BT_NIMBLE_ENABLED
 static local_param_t s_ble_hid_param = {0};
 
+int blink_state = 0;
+TaskHandle_t blink_task_hdl;
 
+void DoBlink(void)
+{
+    gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT);
+
+    int n = 1;
+    while(n > 0)
+    {
+        blink_state = !blink_state;
+        gpio_set_level(BLINK_GPIO, blink_state);
+        n--;
+    }
+}
+
+void BlinkConnection(void)
+{
+    for(int k = 0; k < 10; k++)
+    {
+        DoBlink();
+        vTaskDelay(200/portTICK_PERIOD_MS);
+    }
+}
 
 // send the buttons, change in x, and change in y
 void send_mouse(uint8_t buttons, char dx, char dy, char wheel)
@@ -528,10 +556,11 @@ void esp_hidd_send_consumer_value(uint8_t key_cmd, bool key_pressed)
 }
 
 #if !CONFIG_BT_NIMBLE_ENABLED || CONFIG_EXAMPLE_HID_DEVICE_ROLE == 1
-int dirX = 1;
-int dirY = -1;
+int dirX = 10;
+int dirY = -10;
 int counter = 0;
-const int JIFFS = 3000;
+const int JIFFS = 30;
+int blinkC = 0;
 
 void ble_hid_demo_task(void *pvParameters)
 {
@@ -541,6 +570,7 @@ void ble_hid_demo_task(void *pvParameters)
             ESP_LOGI(TAG, "ble_hid_demo_task: move mouse ");
 
             send_mouse(0, dirX, dirY, 0);
+            DoBlink();
 
             dirX = dirX * -1;
             dirY = dirY * -1;
@@ -548,10 +578,10 @@ void ble_hid_demo_task(void *pvParameters)
             vTaskDelay(10); // pause feasible input amount
 
             send_mouse(0, dirX, dirY, 0); // return to prior pos
+            DoBlink();
         }
 
-        vTaskDelay(1);  // must deschedule this thread but return asap
-
+        vTaskDelay(1000/portTICK_PERIOD_MS);  // 1 sec
         counter++;
     }
 }
@@ -708,6 +738,7 @@ static void bt_hidd_event_callback(void *handler_args, esp_event_base_t base, in
             ESP_LOGI(TAG, "Setting to non-connectable, non-discoverable");
             esp_bt_gap_set_scan_mode(ESP_BT_NON_CONNECTABLE, ESP_BT_NON_DISCOVERABLE);
             bt_hid_task_start_up();
+            BlinkConnection();
         } else {
             ESP_LOGE(TAG, "CONNECT failed!");
         }
