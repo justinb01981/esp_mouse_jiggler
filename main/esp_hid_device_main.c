@@ -84,6 +84,20 @@ void DoBlink(void)
     }
 }
 
+void DoBlinkErr(void)
+{
+    gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT);
+
+    int n = 1000;
+    while(n > 0)
+    {
+        blink_state = !blink_state;
+        gpio_set_level(BLINK_GPIO, blink_state);
+        vTaskDelay(1);
+        n--;
+    }
+}
+
 void BlinkConnection(void)
 {
     for(int k = 0; k < 10; k++)
@@ -101,7 +115,11 @@ void send_mouse(uint8_t buttons, char dx, char dy, char wheel)
     buffer[1] = dx;
     buffer[2] = dy;
     buffer[3] = wheel;
-    esp_hidd_dev_input_set(s_ble_hid_param.hid_dev, 0, 0, buffer, 4);
+    int result = esp_hidd_dev_input_set(s_ble_hid_param.hid_dev, 0, 0, buffer, 4);
+    if(result != ESP_OK)
+    {
+        printf("esp_hidd_dev_input_set err %d please re-pair\n", result);
+    }
 }
 
 const unsigned char mediaReportMap[] = {
